@@ -37,6 +37,16 @@ archives:
         formats:
           - zip
 
+# make release puts the pinned syft on PATH. The default arguments also query
+# online registries for enrichment, so pass only the local analysis options.
+sboms:
+  - artifacts: archive
+    args: ["$artifact", "--output", "spdx-json=$document"]
+
+# release.yaml attests the files listed here, so the name must be predictable.
+checksum:
+  name_template: checksums.txt
+
 changelog:
   sort: asc
   filters:
