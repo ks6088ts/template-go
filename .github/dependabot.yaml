@@ -28,6 +28,9 @@ updates:
     groups:
       docker:
         patterns: ["*"]
+    # Go must change in go.mod and Dockerfile together; use make update-go.
+    ignore:
+      - dependency-name: "golang"
   - package-ecosystem: "devcontainers"
     directory: "/"
     schedule:
