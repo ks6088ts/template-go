@@ -1,15 +1,10 @@
-# Code style
+# Copilot instructions
 
-- Add Go doc comments for functions and types; explain non-obvious decisions without narrating obvious code.
-- Use camelCase for variable names.
-- Handle non-nil errors explicitly and wrap errors with context using `%w` when returning them.
-- Use the standard `testing` package for new features and behavior changes.
-- Send command results to stdout and diagnostics to stderr; propagate output write errors.
-- Keep command state local to each invocation and avoid adding dependencies without a concrete need.
+[AGENTS.md](../AGENTS.md) is the source of truth for this repository: structure,
+commands, code rules, and invariants. Read it first, and change rules there, not here.
 
-# Commands
+This file remains for Copilot features that do not read `AGENTS.md`. The minimum:
 
-- `make ci-test`: format check, `go.mod`/Dockerfile consistency, vet, lint (golangci-lint, actionlint), race tests, build. Run before every commit.
-- `make ci-test-docker`: BuildKit checks, image build, and smoke test (non-root user, version output).
-- `make format`: apply `gofmt`. `make help` lists all targets.
-- Tool versions live only in `Makefile`; the Go version lives in `go.mod` and must match the Dockerfile build image.
+- Run `make ci-test` before every commit.
+- Wrap returned errors with `%w`, write results to stdout and diagnostics to stderr, and keep command state local to each invocation.
+- Use only the standard `testing` package, and avoid new dependencies without a concrete need.
